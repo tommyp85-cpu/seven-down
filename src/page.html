@@ -4,19 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Seven Down</title>
-<meta name="claude:search" content="Seven Down is a number-dropping puzzle game played on a 7 by 7 board. Drop discs into columns; a disc pops when its number matches the length of its row or column, and grey stones crack open after two hits. Normal, Hardcore and Sequence modes, with chain scoring, saved games and records. Plum board with bright poker-chip discs. Plays by the rules of Drop7 and Chain Factor.">
+<meta name="claude:search" content="Seven Down is a number-dropping puzzle game played on a 7 by 7 board. Drop discs into columns; a disc pops when its number matches the length of its row or column, and grey stones crack open after two hits. Normal, Hardcore and Sequence modes, with chain scoring, saved games and records. Light, airy board with soft pastel discs and rounded lettering. Plays by the rules of Drop7 and Chain Factor.">
 <style>
-/* Plum table, bright chips. One night palette in both themes. */
-@font-face{font-family:SDHead;src:url(data:font/woff2;base64,__HEAD__) format("woff2")}
-@font-face{font-family:SDText;font-weight:300 900;src:url(data:font/woff2;base64,__TEXT__) format("woff2")}
-:root{color-scheme:dark;--bg:#32143a;--board:#4a2456;--well:#2a0f31;--ink:#fbf1df;--soft:#d3b9d6;--gold:#ffd23f;--dark:#2a1230;
+/* Soft pastel discs on a light board. Light in both themes, by request. */
+@font-face{font-family:SDText;font-weight:200 1000;src:url(data:font/woff2;base64,__TEXT__) format("woff2")}
+:root{color-scheme:light;--ink:#23253a;--soft:#666a80;--line:#e6e7ef;--fill:#eff0f6;--card:#ffffffd9;--tint:#5560d0;--warm:#d9503f;
+--round:ui-rounded,"SF Pro Rounded",SDText,system-ui,sans-serif;
 --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--s:min(calc((100vw - 36px)/7),calc((100dvh - 226px - var(--sat) - var(--sab))/8.25),76px)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 SDText,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
-h1,h2,.big{font-family:SDHead,SDText,sans-serif;font-weight:400;line-height:1.02;margin:0}
-button{font:inherit;color:inherit;border:0;background:none;min-height:44px;cursor:pointer;touch-action:manipulation}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+html{background:#f4f4fb}
+body{margin:0;color:var(--ink);font:500 16px/1.45 var(--round);overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;
+background:radial-gradient(90% 55% at 0% 0%,#dcebff,transparent),radial-gradient(90% 50% at 100% 12%,#f3e2ff,transparent),radial-gradient(110% 50% at 60% 100%,#ffe9dc,transparent),#f6f6fc}
+h1,h2,.big{font-family:var(--round);font-weight:800;line-height:1.05;letter-spacing:-.025em;margin:0}
+button{font:inherit;color:inherit;border:0;background:none;min-height:44px;cursor:pointer;touch-action:manipulation;transition:transform .12s,background .15s}
+button:active{transform:scale(.975)}
+:focus-visible{outline:3px solid var(--tint);outline-offset:3px}
 .view{position:absolute;inset:0;display:none;padding:var(--sat) 0 var(--sab)}
 body[data-view=home] #home,body[data-view=game] #game{display:flex}
 svg.chip{display:block;width:100%;height:100%;overflow:visible}
@@ -28,20 +31,20 @@ svg.chip{display:block;width:100%;height:100%;overflow:visible}
 
 <style>
 #home{flex-direction:column;align-items:center;overflow-y:auto}
-#pile{--p:min(100vw,520px,60dvh);position:relative;width:var(--p);flex:1 1 40%;min-height:220px;max-height:440px}
-#pile i{position:absolute;width:14.6%;aspect-ratio:1;animation:land .5s cubic-bezier(.4,0,.9,.6) backwards}
+#pile{--p:min(100vw - 40px,440px,54dvh);position:relative;width:var(--p);height:calc(var(--p)*.445);flex:none;margin-top:auto}
+#pile i{position:absolute;width:14%;aspect-ratio:1;animation:land .55s cubic-bezier(.3,.7,.3,1.12) backwards}
 @keyframes land{from{transform:translateY(-560px)}}
-#home h1{font-size:clamp(40px,12.5vw,60px);margin:22px 0 4px}
-#home .in{width:min(100% - 32px,460px);padding-bottom:20px}
-#home p{margin:0 0 16px;color:var(--soft)}
-.mode{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;width:100%;text-align:left;padding:11px 18px;margin-bottom:10px;border-radius:16px;background:var(--board)}
-.mode b{font:400 20px/1.2 SDHead,sans-serif}.mode span{color:var(--soft);font-size:14px;grid-column:1}
+#home h1{font-size:clamp(40px,12vw,56px);margin:26px 0 4px}
+#home .in{width:min(100% - 40px,440px);padding-bottom:24px;margin-bottom:auto}
+#home p{margin:0 0 20px;color:var(--soft);font-size:17px}
+.mode{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;width:100%;text-align:left;padding:13px 18px;margin-bottom:10px;border-radius:22px;background:var(--card);box-shadow:0 1px 2px #23253a0a,0 8px 24px #23253a0d}
+.mode b{font-weight:800;font-size:19px;letter-spacing:-.01em}.mode span{color:var(--soft);font-size:15px;grid-column:1}
 .mode em{grid-column:2;grid-row:1/3;font-style:normal;text-align:right;font-size:14px;color:var(--soft)}
-.mode em strong{display:block;font-size:19px;color:var(--ink)}
-.mode.on{background:var(--gold);color:var(--dark)}.mode.on span,.mode.on em,.mode.on em strong{color:var(--dark)}
-.links{display:flex;gap:8px}.links button{flex:1;border-radius:14px;box-shadow:inset 0 0 0 2px var(--board);font-weight:600}
-@media(hover:hover){button:hover{filter:brightness(1.12)}}
-@media(max-height:640px){#pile{min-height:154px;flex-basis:20%}#home h1{margin-top:12px}}
+.mode em strong{display:block;font-size:19px;font-weight:800;color:var(--ink)}
+.mode.on span{color:var(--tint);font-weight:700}
+.links{display:flex;gap:4px;margin-top:14px}.links button{flex:1;border-radius:16px;font-weight:700;font-size:15px;color:var(--tint);white-space:nowrap}
+@media(hover:hover){.mode:hover{background:#fff}.links button:hover{background:#ffffffa0}}
+@media(max-height:640px){#home h1{margin-top:16px}#home p{margin-bottom:12px}}
 </style>
 <main class="view" id="home">
   <div id="pile" aria-hidden="true"></div>
@@ -55,27 +58,27 @@ svg.chip{display:block;width:100%;height:100%;overflow:visible}
 
 <style>
 #game{flex-direction:column;align-items:center;justify-content:center}
-#game header{width:calc(var(--s)*7 + 12px);display:grid;grid-template-columns:1fr auto;align-items:end;margin-bottom:6px}
-#score{font-size:clamp(32px,10vw,46px)}
-#where{color:var(--soft);font-size:15px}#where b{color:var(--ink)}
-#bMenu{width:48px;height:48px;border-radius:14px;background:var(--board);display:grid;place-items:center;align-self:center}
+#game header{width:calc(var(--s)*7 + 12px);padding:0 4px;display:grid;grid-template-columns:1fr auto;align-items:end;margin-bottom:8px}
+#score{font-size:clamp(34px,10.5vw,48px)}
+#where{color:var(--soft);font-size:15px;font-weight:600}#where b{font-weight:800;color:var(--ink)}
+#bMenu{width:46px;height:46px;border-radius:50%;background:var(--card);box-shadow:0 1px 2px #23253a0a,0 6px 18px #23253a12;display:grid;place-items:center;align-self:center}
 #stage{position:relative;width:calc(var(--s)*7 + 12px);padding:calc(var(--s)*1.18) 6px 6px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;outline:0}
-#wells{position:absolute;inset:calc(var(--s)*1.18 - 6px) 0 0;background:var(--board);border-radius:18px}
-#wells::before{content:"";position:absolute;inset:6px;background:radial-gradient(circle at 50% 50%,var(--well) 0 60%,transparent 62%) 0 0/calc(100%/7) calc(100%/7)}
-#lane{position:absolute;top:0;bottom:6px;left:6px;width:var(--s);border-radius:16px;background:#ffffff1c;transition:transform .07s}
+#wells{position:absolute;inset:calc(var(--s)*1.18 - 6px) 0 0;background:#fffffff0;border-radius:calc(var(--s)*.5 + 6px);box-shadow:0 1px 2px #23253a0a,0 18px 44px #4a4f8a1f}
+#wells::before{content:"";position:absolute;inset:6px;background:radial-gradient(circle at 50% 50%,#f0f1f7 0 59%,transparent 61%) 0 0/calc(100%/7) calc(100%/7)}
+#lane{position:absolute;top:0;bottom:6px;left:6px;width:var(--s);border-radius:99px;background:#5560d01a;transition:transform .09s cubic-bezier(.3,.8,.4,1)}
 #board{position:relative;width:calc(var(--s)*7);height:calc(var(--s)*7)}
 .d{position:absolute;left:0;top:0;width:var(--s);height:var(--s);padding:calc(var(--s)*.03);will-change:transform}
-.run{position:absolute;border-radius:99px;background:#fff6;pointer-events:none}
-.pt{position:absolute;width:var(--s);text-align:center;font:400 calc(var(--s)*.34)/1 SDHead,sans-serif;color:#fff;text-shadow:0 2px 0 var(--dark),0 0 6px var(--dark);pointer-events:none;z-index:3}
-#shout{position:absolute;left:0;right:0;top:0;height:calc(var(--s)*1.05);display:grid;place-items:center;text-align:center;font:400 calc(var(--s)*.5)/1 SDHead,sans-serif;color:var(--gold);pointer-events:none;opacity:0;z-index:4}
-#meter{width:calc(var(--s)*7);margin-top:12px;display:flex;gap:3px;height:12px}
-#meter i{flex:1 1 0;max-width:calc(var(--s) - 3px);border-radius:4px;background:var(--board);transition:background .2s}
-#meter i.f{background:var(--ink)}#meter.low i.f{background:var(--gold)}
-#left{width:calc(var(--s)*7);margin-top:5px;font-size:15px;color:var(--soft);display:flex;justify-content:space-between}
+.run{position:absolute;border-radius:99px;background:#5560d02e;pointer-events:none}
+.pt{position:absolute;width:var(--s);text-align:center;font:800 calc(var(--s)*.36)/1 var(--round);color:var(--ink);text-shadow:0 0 3px #fff,0 0 6px #fff,0 0 10px #fff;pointer-events:none;z-index:3;white-space:nowrap}
+#shout{position:absolute;left:0;right:0;top:0;height:calc(var(--s)*1.05);display:grid;place-items:center;text-align:center;font:800 calc(var(--s)*.52)/1 var(--round);letter-spacing:-.02em;color:var(--tint);pointer-events:none;opacity:0;z-index:4}
+#meter{width:calc(var(--s)*7 - 12px);margin-top:16px;display:flex;gap:3px;height:7px}
+#meter i{flex:1 1 0;max-width:calc(var(--s) - 3px);border-radius:4px;background:#23253a17;transition:background .2s}
+#meter i.f{background:var(--tint)}#meter.low i.f{background:var(--warm)}
+#left{width:calc(var(--s)*7 - 12px);margin-top:8px;font-size:15px;color:var(--soft);display:flex;justify-content:space-between}
 </style>
 <section class="view" id="game" aria-label="Game">
   <header><div><div id="where"></div><div id="score" class="big num" aria-live="off">0</div></div>
-  <button id="bMenu" aria-label="Pause menu"><svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="5" height="16" rx="2"/><rect x="13" y="3" width="5" height="16" rx="2"/></svg></button></header>
+  <button id="bMenu" aria-label="Pause menu"><svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="4" height="14" rx="2"/><rect x="13" y="4" width="4" height="14" rx="2"/></svg></button></header>
   <div id="stage" tabindex="0" role="application" aria-label="Board. Left and right arrows choose a column, space drops the disc.">
     <div id="wells"></div><div id="lane"></div><div id="board"></div><div id="shout"></div>
   </div>
@@ -85,29 +88,29 @@ svg.chip{display:block;width:100%;height:100%;overflow:visible}
 </section>
 
 <style>
-dialog{color:var(--ink);background:#26102d;border:0;border-radius:22px;padding:24px 20px;width:min(100% - 24px,430px);max-height:calc(100dvh - 24px);overflow-y:auto}
-dialog::backdrop{background:#1a0720b8}
-dialog h2{font-size:28px;margin-bottom:12px}dialog p{margin:0 0 12px}
-#over{margin-bottom:calc(16px + var(--sab))}#over::backdrop{background:#1a072080}
-.go{display:block;width:100%;border-radius:14px;background:var(--board);font-weight:700;margin-top:10px;padding:10px 14px}
-.go.main{background:var(--gold);color:var(--dark)}
-.how{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;margin-bottom:16px}
-.how div{display:flex;justify-content:center;align-items:flex-end;background:var(--board);border-radius:14px;padding:10px 6px}
-.how div i{width:29px;height:29px;flex:none}.how div .col{display:grid}.how p{margin:0;font-size:15px;line-height:1.4}
-.set{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-.seg{display:flex;background:var(--board);border-radius:12px;padding:3px;flex:none}.seg button{padding:0 12px;border-radius:9px;font-size:15px;font-weight:600}
-.seg button[aria-pressed=true]{background:var(--gold);color:var(--dark)}
-table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:9px 0;text-align:right;border-bottom:1px solid var(--board);font-weight:500}th{color:var(--soft);font-size:14px}td:first-child,th:first-child{text-align:left}thead th{font-weight:700;color:var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 6px;font-size:13px;color:var(--soft)}.stats b{display:block;font-size:19px;color:var(--ink)}
-#oScore{font-size:44px}#oNote{color:var(--gold);font-weight:700;min-height:24px}
+dialog{color:var(--ink);background:#fff;border:0;border-radius:30px;padding:26px 22px 22px;width:min(100% - 24px,420px);max-height:calc(100dvh - 24px);overflow-y:auto;box-shadow:0 30px 80px #23253a33}
+dialog::backdrop{background:#5a5e8a33;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog h2{font-size:28px;margin-bottom:16px}dialog p{margin:0 0 12px}
+#over{margin-bottom:calc(16px + var(--sab))}#over::backdrop{background:#3a3d6026;-webkit-backdrop-filter:none;backdrop-filter:none}
+.go{display:block;width:100%;border-radius:18px;background:var(--fill);font-weight:700;margin-top:10px;padding:12px 14px}
+.go.main{background:var(--tint);color:#fff}
+.how{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center;margin-bottom:14px}
+.how div{display:flex;justify-content:center;align-items:flex-end;background:var(--fill);border-radius:20px;padding:12px 6px}
+.how div i{width:31px;height:31px;flex:none}.how div .col{display:grid;gap:1px}.how p{margin:0;font-size:15px;line-height:1.4}
+.set{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font-weight:700}.set small{font-weight:500}
+.seg{display:flex;background:var(--fill);border-radius:14px;padding:3px;flex:none}.seg button{padding:0 13px;border-radius:11px;font-size:15px;font-weight:700;color:var(--soft)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #23253a26}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:10px 0;text-align:right;border-bottom:1px solid var(--line);font-weight:700}th{color:var(--soft);font-size:14px;font-weight:600}td:first-child,th:first-child{text-align:left}thead th{font-weight:800;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 6px;font-size:13px;color:var(--soft)}.stats b{display:block;font-size:20px;font-weight:800;color:var(--ink)}
+#oScore{font-size:48px}#oNote{color:var(--tint);font-weight:700;min-height:24px}
 small{font-size:13px;color:var(--soft);display:block}
 </style>
 <dialog id="how" aria-labelledby="h1"><h2 id="h1">How to play</h2>
   <div class="how"><div data-pic="3,7,5"></div><p>A disc pops when its number equals how many discs are touching in a line across its <b>row</b>. Here, the 3 goes.</p></div>
   <div class="how"><div data-col="6,2"></div><p>Or how many are stacked in its <b>column</b>. Here, the 2 goes.</p></div>
-  <div class="how"><div data-pic="24,14,4"></div><p>Grey stones hide a number. Pop a disc beside one to <b>crack</b> it, and again to <b>open</b> it.</p></div>
+  <div class="how"><div data-pic="24,14,4"></div><p>Grey discs hide a number. Pop a disc beside one to <b>crack</b> it, and again to <b>open</b> it.</p></div>
   <p>Discs above fall when others pop. If that sets off more, it's a chain, and each step pays far more: 7, 39, 109, 224, 391…</p>
-  <p>When the drop meter runs out, a row of stones pushes up from below. If anything is already in the top row, that's game over.</p>
+  <p>When the drop meter runs out, a row of greys pushes up from below. If anything is already in the top row, that's game over.</p>
   <p>Next row: 7,000 points (17,000 in Hardcore). Empty the whole board: 70,000.</p>
   <small>Drag across the board to aim and let go to drop, or tap a column. On a keyboard: arrows and space, or 1 to 7.</small>
   <button class="go main" data-close>Got it</button></dialog>
@@ -135,19 +138,15 @@ small{font-size:13px;color:var(--soft);display:block}
 
 // ---------- drawing ----------
 const $ = id => document.getElementById(id);
-const FACE = [0, '#f8edd6', '#66b9f2', '#ba9aff', '#52d3a4', '#ffd23f', '#ff9145', '#f4506f'];
-const RIM = [0, '#d8bf90', '#3a84c2', '#8562d4', '#2b9b76', '#dca212', '#cf6419', '#b7244a'];
-const STONE = 'M49 5 71 9 88 24 95 47 89 71 73 89 50 95 27 90 11 73 5 50 11 26 28 10Z';
+// Each disc is a soft pastel, top shade to bottom shade, with its number in a deep tone of the same colour.
+const SHADE = { 1: ['#ffdcf3', '#f7b9e2', '#8c1f70'], 2: ['#cfe8ff', '#a3d0fb', '#0d4f8c'], 3: ['#e6d9ff', '#cbb4fa', '#5530a3'], 4: ['#cdf5de', '#9fe3bf', '#0b6040'], 5: ['#fff1b0', '#fbdd74', '#775200'], 6: ['#ffdfbd', '#fdc08a', '#8c4206'], 7: ['#ffcdc7', '#fba69d', '#98231c'], s: ['#d3d6e0', '#b6bac8'], c: ['#e4e6ed', '#cdd0db'] };
+document.body.insertAdjacentHTML('afterbegin', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + Object.entries(SHADE).map(([k, [a, b]]) => `<linearGradient id="sh${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('') + '</defs></svg>');
 function chip(v) {
-  if (v > 20 || v > 10) {
-    const cracked = v < 20;
-    return `<svg class="chip" viewBox="0 0 100 100"><path d="${STONE}" fill="#77707f" transform="translate(0 4)"/><path d="${STONE}" fill="${cracked ? '#b9b2bf' : '#9d96a5'}"/>` +
-      (cracked ? '<path d="M46 5 52 26 39 44 57 58 47 76 54 95M39 44 20 38 6 46M57 58 76 51 94 60" fill="none" stroke="#2a1230" stroke-width="6" stroke-linejoin="round"/>'
-        : '<path d="M28 24 50 17 66 22" fill="none" stroke="#c4bdca" stroke-width="6" stroke-linecap="round"/><g fill="#837c8b"><circle cx="34" cy="55" r="6"/><circle cx="64" cy="43" r="4.5"/><circle cx="58" cy="71" r="7"/></g>') + '</svg>';
-  }
-  let t = '';
-  for (let i = 0; i < v; i++) t += `<rect x="44.5" y="4" width="11" height="13" rx="2.5" transform="rotate(${i * 360 / v} 50 48)"/>`;
-  return `<svg class="chip" viewBox="0 0 100 100"><circle cx="50" cy="53" r="45" fill="#1c0a22"/><circle cx="50" cy="48" r="45" fill="${RIM[v]}"/><g fill="#fff">${t}</g><circle cx="50" cy="48" r="31.5" fill="${FACE[v]}"/><text x="50" y="65.5" text-anchor="middle" font-family="SDHead,SDText,sans-serif" font-size="47" fill="#2a1230">${v}</text></svg>`;
+  const k = v > 20 ? 's' : v > 10 ? 'c' : v;
+  return `<svg class="chip" viewBox="0 0 100 100"><circle cx="50" cy="53.5" r="44" fill="#3a3d60" opacity=".13"/><circle cx="50" cy="50" r="45" fill="url(#sh${k})"/>` +
+    (k === 's' ? '<circle cx="50" cy="50" r="29" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="5"/>'
+      : k === 'c' ? '<path d="M45 11 53 28 40 45 58 59 49 75 54 89M40 45 23 40 11 47M58 59 75 54 88 60" fill="none" stroke="#7d8296" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>'
+        : `<text x="50" y="67.5" text-anchor="middle" style="font:800 50px var(--round)" fill="${SHADE[v][2]}">${v}</text>`) + '</svg>';
 }
 const fmt = n => n.toLocaleString('en-GB');
 const at = (c, r) => `translate(${c * 100}%,${(6 - r) * 100}%)`;
@@ -186,7 +185,7 @@ function ping(step, len = .28) {
 
 // ---------- home ----------
 const PILE = [[7], [22, 3], [5, 6, 1], [4, 27, 2], [13, 7], [6], [2, 5]];
-$('pile').innerHTML = PILE.map((col, c) => col.map((v, r) => `<i style="left:${c * 14.28}%;bottom:calc(${r} * var(--p) * .143);animation-delay:${.05 + r * .16 + (c * 3 % 7) * .05}s">${chip(v)}</i>`).join('')).join('');
+$('pile').innerHTML = PILE.map((col, c) => col.map((v, r) => `<i style="left:${c * 14.33}%;bottom:calc(${r} * var(--p) * .143);animation-delay:${.05 + r * .16 + (c * 3 % 7) * .05}s">${chip(v)}</i>`).join('')).join('');
 const BLURB = { normal: '30 drops, then 29, then 28…', hardcore: 'A new row every 5 drops', sequence: 'The same discs every time' };
 function home() {
   document.body.dataset.view = 'home';

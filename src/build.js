@@ -9,7 +9,6 @@ const engine = read('engine.js').toString().replace('__ROWS__', seq.rows.join(' 
 fs.mkdirSync(__dirname + '/build', { recursive: true });
 fs.writeFileSync(__dirname + '/build/engine.js', engine);
 let p = read('page.html').toString()
-  .replace('__HEAD__', () => read('head.woff2').toString('base64'))
   .replace('__TEXT__', () => read('text.woff2').toString('base64'))
   .replace('/*__ENGINE__*/', () => engine.replace(/\nif \(typeof module[^\n]*\n?/, '\n'));
 fs.writeFileSync(__dirname + '/build/claude.html', p);
@@ -18,10 +17,10 @@ const swap = (a, b) => { if (p.split(a).length !== 2) throw Error('expected once
 p = p.replace(/<meta name="claude:search"[^>]*>\n/, '');
 swap('<title>Seven Down</title>', `<title>Seven Down</title>
 <meta name="description" content="A number-dropping puzzle. Match the count, set off chains, keep the board open.">
-<meta name="theme-color" content="#32143a">
+<meta name="theme-color" content="#f4f4fb">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Seven Down">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">`);
@@ -34,7 +33,7 @@ navigator.storage?.persist?.().catch(() => {});
 fs.writeFileSync(out + 'index.html', p);
 fs.writeFileSync(out + 'manifest.webmanifest', JSON.stringify({
   id: '/seven-down/', name: 'Seven Down', short_name: 'Seven Down', description: 'A number-dropping puzzle.', start_url: './', scope: './',
-  display: 'standalone', orientation: 'portrait', background_color: '#32143a', theme_color: '#32143a',
+  display: 'standalone', orientation: 'portrait', background_color: '#f4f4fb', theme_color: '#f4f4fb',
   icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }],
 }, null, 2) + '\n');
 fs.writeFileSync(out + 'sw.js', `// Offline copy of the game. Tries for a fresh page first, and falls back to the saved one.

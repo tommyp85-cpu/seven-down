@@ -1,6 +1,6 @@
 // Offline copy of the game. Tries for a fresh page first, and falls back to the saved one.
 // Other apps live on the same web address, so this only ever touches caches starting "seven-down-".
-const CACHE = 'seven-down-df1474c839';
+const CACHE = 'seven-down-d90ff91303';
 const FILES = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png'];
 addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => skipWaiting())));
 addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('seven-down-') && k !== CACHE).map(k => caches.delete(k)))).then(() => clients.claim())));
